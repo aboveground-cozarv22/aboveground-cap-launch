@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Permian Basin Cap — Launch</title>
+  <meta name="description" content="The Permian Basin trucker cap by Aboveground Oilfield Co. First drop • 100 units • Blackout Edition." />
+  <meta name="theme-color" content="#00FF57" />
+
+  <style>
+    :root{
+      --brand:#00FF57;        /* Aboveground Neon Green */
+      --bg:#000000;
+      --bg-2:#0a0a0a;
+      --muted:#666;
+      --panel-stroke:#00FF57;
+      --glow:0 0 20px var(--brand), 0 0 40px var(--brand), 0 0 60px var(--brand);
+    }
+
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{
+      font-family:"Arial Black", Impact, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background:var(--bg);
+      min-height:100vh;
+      display:flex; align-items:center; justify-content:center;
+      color:#fff;
+    }
+
+    .launch-container{
+      width:100%;
+      max-width:1080px;
+      aspect-ratio:1;
+      position:relative; overflow:hidden;
+      background:
+        radial-gradient(circle at 30% 50%, rgba(0,255,87,.10) 0%, transparent 50%),
+        radial-gradient(circle at 70% 50%, rgba(0,255,87,.15) 0%, transparent 50%),
+        linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 50%, var(--bg) 100%);
+      border:3px solid var(--panel-stroke);
+      isolation:isolate;
+    }
+
+    /* Animated grid */
+    .grid{
+      position:absolute; inset:0;
+      background-image:
+        linear-gradient(rgba(0,255,87,.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,255,87,.06) 1px, transparent 1px);
+      background-size:50px 50px;
+      animation:gridMove 18s linear infinite;
+      will-change:transform;
+    }
+    @keyframes gridMove{ to{ transform: translateY(50px) } }
+
+    /* Particles (cheap) */
+    .particle{
+      position:absolute; width:2px; height:2px; background:var(--brand);
+      border-radius:50%; opacity:0; box-shadow:0 0 10px var(--brand);
+      animation:float 9s ease-in-out infinite;
+    }
+    @keyframes float{
+      0%,100%{ opacity:0; transform: translateY(100%) }
+      50%{ opacity:1 }
+    }
+    .particle.p1{left:10%; animation-delay:0s}
+    .particle.p2{left:25%; animation-delay:1.6s}
+    .particle.p3{left:40%; animation-delay:3.2s}
+    .particle.p4{left:58%; animation-delay:.8s}
+    .particle.p5{left:72%; animation-delay:2.4s}
+    .particle.p6{left:88%; animation-delay:4s}
+
+    .content{
+      position:relative; z-index:2;
+      height:100%; display:flex; flex-direction:column;
+      align-items:center; justify-content:center; padding:60px 40px;
+      text-align:center;
+    }
+
+    .brand{
+      font-size:clamp(16px,2.5vw,24px);
+      letter-spacing:8px; color:var(--muted);
+      animation:fadeIn .9s ease-out backwards;
+    }
+
+    .headline{ margin:10px 0 36px }
+    .headline-top,.headline-bottom{
+      font-size:clamp(48px,10vw,120px);
+      letter-spacing:12px; line-height:1; text-shadow:var(--glow);
+      animation:glowPulse 3s ease-in-out infinite, slideIn 1s ease-out backwards;
+    }
+    .headline-bottom{ animation-delay:.5s, .2s }
+
+    @keyframes glowPulse{
+      50%{ text-shadow:0 0 30px var(--brand), 0 0 60px var(--brand), 0 0 90px var(--brand) }
+    }
+    @keyframes slideIn{ from{ opacity:0; transform:translateX(-46px) } to{ opacity:1; transform:none } }
+    @keyframes fadeIn{ from{opacity:0; transform:translateY(-16px)} to{opacity:1; transform:none} }
+
+    .subtitle{
+      font: normal clamp(14px,2vw,20px)/1 Arial, sans-serif;
+      letter-spacing:4px; color:var(--brand);
+      animation:fadeIn .8s ease-out .6s backwards;
+      margin-bottom:50px;
+    }
+
+    /* Derrick icon */
+    .icon-container{ margin-bottom:48px; animation:fadeIn .8s ease-out .8s backwards }
+    .derrick-icon{ width:clamp(80px,12vw,150px); filter:drop-shadow(0 0 28px var(--brand)) }
+    .derrick-top{
+      width:0;height:0;
+      border-left:clamp(25px,4vw,40px) solid transparent;
+      border-right:clamp(25px,4vw,40px) solid transparent;
+      border-bottom:clamp(60px,8vw,90px) solid var(--brand);
+      margin:0 auto;
+      animation:iconGlow 2s ease-in-out infinite;
+    }
+    .derrick-body{ width:clamp(8px,1.2vw,15px); height:clamp(40px,6vw,60px); background:var(--brand); margin:0 auto }
+    .derrick-base{ width:clamp(60px,9vw,100px); height:clamp(12px,2vw,20px); background:var(--brand); margin:0 auto; box-shadow:0 5px 20px rgba(0,255,87,.5) }
+    @keyframes iconGlow{
+      50%{ filter: drop-shadow(0 0 50px var(--brand)) drop-shadow(0 0 70px var(--brand)) }
+    }
+
+    /* Stats */
+    .stats{
+      display:flex; gap:clamp(34px,6vw,80px);
+      margin-bottom:44px; animation:fadeIn .8s ease-out 1s backwards;
+    }
+    .stat{ text-align:center }
+    .stat-number{ font-size:clamp(36px,6vw,72px); color:var(--brand); text-shadow:0 0 20px var(--brand); margin-bottom:8px }
+    .stat-label{ font-size:clamp(10px,1.5vw,14px); color:var(--muted); letter-spacing:2px; font-family:Arial, sans-serif }
+
+    /* CTA */
+    .cta{ animation:fadeIn .8s ease-out 1.1s backwards }
+    .cta-text{ font-size:clamp(14px,2vw,18px); letter-spacing:3px }
+    .cta-date{ font-size:clamp(18px,3vw,28px); color:var(--brand); letter-spacing:4px; text-shadow:0 0 20px var(--brand); margin-top:6px }
+
+    /* Corners */
+    .corner{ position:absolute; width:60px; height:60px; border:2px solid var(--brand) }
+    .corner-tl{ top:20px; left:20px; border-right:none; border-bottom:none }
+    .corner-tr{ top:20px; right:20px; border-left:none; border-bottom:none }
+    .corner-bl{ bottom:20px; left:20px; border-right:none; border-top:none }
+    .corner-br{ bottom:20px; right:20px; border-left:none; border-top:none }
+
+    .footline{
+      position:absolute; bottom:40px; left:50%; transform:translateX(-50%);
+      font: 600 clamp(10px,1.5vw,14px)/1 Arial, sans-serif;
+      letter-spacing:3px; color:var(--muted);
+      animation:fadeIn .8s ease-out 1.2s backwards;
+      text-wrap:balance;
+    }
+
+    /* Motion safety */
+    @media (prefers-reduced-motion: reduce){
+      .grid,.particle,.headline-top,.headline-bottom,.derrick-top{ animation:none }
+    }
+
+    /* Mobile: go 9:16 */
+    @media (max-width:768px){
+      .launch-container{ max-width:100%; aspect-ratio:9/16 }
+      .content{ padding:36px 18px }
+      .stats{ flex-direction:column; gap:28px }
+    }
+  </style>
+</head>
+<body>
+  <main class="launch-container" role="img" aria-label="Permian Basin Cap launch graphic">
+    <div class="grid" aria-hidden="true"></div>
+
+    <!-- Floating particles -->
+    <div class="particle p1" aria-hidden="true"></div>
+    <div class="particle p2" aria-hidden="true"></div>
+    <div class="particle p3" aria-hidden="true"></div>
+    <div class="particle p4" aria-hidden="true"></div>
+    <div class="particle p5" aria-hidden="true"></div>
+    <div class="particle p6" aria-hidden="true"></div>
+
+    <!-- Frame corners -->
+    <div class="corner corner-tl" aria-hidden="true"></div>
+    <div class="corner corner-tr" aria-hidden="true"></div>
+    <div class="corner corner-bl" aria-hidden="true"></div>
+    <div class="corner corner-br" aria-hidden="true"></div>
+
+    <section class="content">
+      <div class="brand">ABOVEGROUND OILFIELD CO.</div>
+
+      <header class="headline" aria-label="Permian Basin">
+        <div class="headline-top">PERMIAN</div>
+        <div class="headline-bottom">BASIN</div>
+      </header>
+
+      <div class="subtitle">THE OILFIELD CAP</div>
+
+      <div class="icon-container">
+        <div class="derrick-icon" aria-hidden="true">
+          <div class="derrick-top"></div>
+          <div class="derrick-body"></div>
+          <div class="derrick-base"></div>
+        </div>
+      </div>
+
+      <div class="stats" aria-label="Drop stats">
+        <div class="stat">
+          <div class="stat-number">100</div>
+          <div class="stat-label">CAPS ONLY</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">$35</div>
+          <div class="stat-label">PREMIUM</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">1ST</div>
+          <div class="stat-label">DROP</div>
+        </div>
+      </div>
+
+      <div class="cta" aria-live="polite">
+        <div class="cta-text">DROPS</div>
+        <div class="cta-date">NOVEMBER 15TH</div>
+        <!-- To make this tappable, wrap the block in an <a href="YOUR_CHECKOUT_URL" style="text-decoration:none;color:inherit"> … </a> -->
+      </div>
+    </section>
+
+    <div class="footline">BUILT FOR 12-HOUR SHIFTS • WORN WITH PRIDE</div>
+  </main>
+</body>
+</html>
